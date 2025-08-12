@@ -1,0 +1,35 @@
+{
+  "name": "memory24_app",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "build": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "36.7.4",
+    "electron-builder": "^24.0.0"
+  },
+  "build": {
+    "appId": "com.memory24.app",
+    "productName": "Memory24 App",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true
+    }
+  }
+}
